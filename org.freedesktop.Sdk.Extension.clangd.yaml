@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: FSFAP
+id: org.freedesktop.Sdk.Extension.clangd
+name: Clojure
+branch: "24.08"
+runtime: org.freedesktop.Sdk
+runtime-version: "24.08"
+sdk: org.freedesktop.Sdk
+build-extension: true
+separate-locales: false
+modules:
+  - name: clangd
+    buildsystem: simple
+    build-options:
+      env:
+        bin_dir: "/usr/lib/sdk/clangd/bin"
+        lib_dir: "/usr/lib/sdk/clangd/lib"
+    sources:
+      - type: archive
+        url: https://github.com/clangd/clangd/releases/download/21.1.0/clangd-linux-21.1.0.zip
+        sha256: d9a2e8dd5dfbb68d892c2b51f3a735b526148fef89141ffea6ee7ff8637fd1a6
+    build-commands:
+      - install -Dm755 bin/clangd "$bin_dir/clangd"
+      - cp -R lib "$lib_dir"
+  - name: scripts
+    build-options:
+      env:
+        bin_dir: "/usr/lib/sdk/clangd/bin"
+    buildsystem: simple
+    sources:
+      - type: script
+        commands:
+          - export PATH=$PATH:BINDIR
+        dest-filename: enable.sh
+    build-commands:
+      - sed -i -e 's@BINDIR@'"$bin_dir"'@g' enable.sh
+      - install -Dm755 enable.sh "$FLATPAK_DEST"
+  - name: metainfo
+    buildsystem: simple
+    sources:
+      - type: file
+        path: org.freedesktop.Sdk.Extension.clangd.metainfo.xml
+    build-commands:
+      - install -Dm644 org.freedesktop.Sdk.Extension.clangd.metainfo.xml ${FLATPAK_DEST}/share/metainfo

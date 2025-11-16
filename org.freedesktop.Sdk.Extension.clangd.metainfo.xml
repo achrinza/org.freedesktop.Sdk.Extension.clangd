@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: FSFAP -->
+<component type="runtime">
+  <id>org.freedesktop.Sdk.Extension.clangd</id>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>clangd SDK Extension</name>
+  <summary>The stable version of clangd LSP language server</summary>
+  <description>
+    <p>
+      This SDK extension bring allows use of the clangd LSP Language server.
+    </p>
+  </description>
+  <url type="homepage">https://clangd.llvm.org/</url>
+  <url type="bugtracker">https://github.com/clangd/clangd/issues</url>
+</component>
